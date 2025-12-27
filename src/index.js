@@ -20,7 +20,7 @@ const program = new Command();
 program
   .name('wedos')
   .description('CLI nástroj pro WEDOS WAPI - registrace domén, správa DNS a další')
-  .version('1.0.0')
+  .version('1.0.1')
   .hook('preAction', (thisCommand) => {
     // Show banner for main commands (not subcommands)
     const commandName = thisCommand.args[0];
@@ -137,36 +137,68 @@ program
       process.exit(1);
     }
 
-    const spinner = ora({
-      text: `Kontroluji ${domains.length} doména(y)...`,
-      spinner: 'dots12',
-      color: 'cyan',
-    }).start();
-
     try {
       const client = new WapiClient(getCredentials());
-      const response = await client.domainCheck(domains);
-      spinner.stop();
+      const results = [];
+
+      // Check each domain individually (WAPI returns status per domain via response code)
+      for (const domainName of domains) {
+        const spinner = ora({
+          text: `Kontroluji ${domainName}...`,
+          spinner: 'dots12',
+          color: 'cyan',
+        }).start();
+
+        const response = await client.domainCheck(domainName);
+        spinner.stop();
+
+        const code = parseInt(response.code);
+        let status, reason;
+
+        // Response codes for domain-check:
+        // 1000 = available, 3201 = registered, 3204 = quarantine, 3205 = reserved, 3206 = blocked
+        switch (code) {
+          case 1000:
+            status = 'available';
+            reason = 'Volná k registraci';
+            break;
+          case 3201:
+            status = 'registered';
+            reason = 'Již registrovaná';
+            break;
+          case 3204:
+            status = 'quarantine';
+            reason = 'V karanténě';
+            break;
+          case 3205:
+            status = 'reserved';
+            reason = 'Rezervovaná';
+            break;
+          case 3206:
+            status = 'blocked';
+            reason = 'Blokovaná';
+            break;
+          default:
+            status = 'error';
+            reason = response.result || 'Neznámá chyba';
+        }
+
+        results.push({ domain: domainName, code, status, reason });
+      }
 
       if (options.json) {
-        formatResponse(response, { format: 'json' });
+        console.log(JSON.stringify(results, null, 2));
       } else {
-        const code = parseInt(response.code);
-        if (isSuccess(code) && response.data) {
-          printHeader('Dostupnost domén', '🔍');
-          console.log('');
+        printHeader('Dostupnost domén', '🔍');
+        console.log('');
 
-          for (const [domain, info] of Object.entries(response.data)) {
-            const available = info.avail === '1' || info.avail === 1;
-            printDomainCheck(domain, available, info.reason);
-          }
-          console.log('');
-        } else {
-          formatResponse(response);
+        for (const result of results) {
+          const available = result.status === 'available';
+          printDomainCheck(result.domain, available, result.reason);
         }
+        console.log('');
       }
     } catch (error) {
-      spinner.stop();
       printError(error);
       process.exit(1);
     }
