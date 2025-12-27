@@ -1,0 +1,52 @@
+{
+  "name": "wedos-cli",
+  "version": "1.0.0",
+  "description": "CLI nástroj pro správu domén a DNS přes WEDOS WAPI",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "wedos": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "link": "npm link"
+  },
+  "keywords": [
+    "wedos",
+    "wapi",
+    "domain",
+    "dns",
+    "cli",
+    "czech",
+    "registrar"
+  ],
+  "author": "Jackal1337",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jackal1337/wedos-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Jackal1337/wedos-cli/issues"
+  },
+  "homepage": "https://github.com/Jackal1337/wedos-cli#readme",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "src/**/*",
+    "README.md"
+  ],
+  "dependencies": {
+    "boxen": "^8.0.1",
+    "chalk": "^5.3.0",
+    "cli-table3": "^0.6.5",
+    "commander": "^12.1.0",
+    "conf": "^13.0.1",
+    "figlet": "^1.9.4",
+    "gradient-string": "^3.0.0",
+    "inquirer": "^9.3.7",
+    "ora": "^8.1.1",
+    "table": "^6.8.2"
+  }
+}

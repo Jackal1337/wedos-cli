@@ -1,0 +1,8 @@
+{
+  "username": "your-email@example.com",
+  "password": "your-wapi-password",
+  "testMode": false,
+  "defaultNsset": "WEDOS",
+  "defaultContact": "YOUR-CONTACT-CZ",
+  "outputFormat": "table"
+}
