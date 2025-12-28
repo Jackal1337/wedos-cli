@@ -33,6 +33,15 @@ WEDOS WAPI vyžaduje, aby IP adresa, ze které přistupuješ, byla na whitelistu
 4. Nastav WAPI heslo (odlišné od hesla k účtu!)
 5. Přidej IP adresu svého serveru/počítače do whitelistu
 
+### 💳 Povinné: Fakturační údaje a kredit
+
+Pro registraci domén přes WAPI musíš mít:
+
+1. **Vyplněné fakturační údaje** - [Nastavit zde](https://client.wedos.com/invoicing/acc-wint-fakt.html)
+2. **Dobitý kredit** - [Dobít zde](https://client.wedos.com/invoicing/acc-wint-requests.html)
+
+> ⚠️ **Důležité:** Příkaz `wedos register` automaticky strhne kredit za registraci domény. Na rozdíl od webového rozhraní, kde můžeš platit na fakturu, WAPI vyžaduje předplacený kredit.
+
 ## Konfigurace
 
 ```bash
@@ -165,6 +174,12 @@ export WEDOS_TEST_MODE=false
 | 2001 | Chybějící parametr |
 | 2051 | Přístup z této IP adresy není povolen |
 | 2200 | Chyba autentizace |
+| 3002 | Nedostatek kreditu |
+| 3003 | Chybí fakturační údaje |
+| 3201 | Doména již registrována |
+| 3204 | Doména v karanténě |
+| 3205 | Doména rezervována |
+| 3206 | Doména blokována |
 
 ## Licence
 
