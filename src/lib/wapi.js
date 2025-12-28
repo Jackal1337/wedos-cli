@@ -103,11 +103,22 @@ export class WapiClient {
   }
 
   async domainCreate(options) {
+    // Parse rules - can be "Jméno Příjmení" string or {fname, lname} object
+    let rules = options.rules;
+    if (typeof rules === 'string') {
+      const parts = rules.trim().split(/\s+/);
+      if (parts.length >= 2) {
+        rules = { fname: parts[0], lname: parts.slice(1).join(' ') };
+      } else {
+        rules = { fname: parts[0], lname: parts[0] };
+      }
+    }
+
     const data = {
       name: options.name,
       period: options.period || 1,
       owner_c: options.ownerContact,
-      rules: options.rules,
+      rules: rules,
     };
 
     if (options.adminContact) {
@@ -118,7 +129,16 @@ export class WapiClient {
     if (options.nsset) {
       data.nsset = options.nsset;
     } else if (options.dns) {
-      data.dns = options.dns;
+      // Convert array of {name: "..."} to {server1: {name: "..."}, server2: {name: "..."}}
+      if (Array.isArray(options.dns)) {
+        const dnsObj = {};
+        options.dns.forEach((server, index) => {
+          dnsObj[`server${index + 1}`] = server;
+        });
+        data.dns = dnsObj;
+      } else {
+        data.dns = options.dns;
+      }
     } else {
       // Default to WEDOS NSSET
       data.nsset = 'WEDOS';
