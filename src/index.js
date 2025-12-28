@@ -20,7 +20,7 @@ const program = new Command();
 program
   .name('wedos')
   .description('CLI nástroj pro WEDOS WAPI - registrace domén, správa DNS a další')
-  .version('1.0.2')
+  .version('1.0.3')
   .hook('preAction', (thisCommand) => {
     // Show banner for main commands (not subcommands)
     const commandName = thisCommand.args[0];

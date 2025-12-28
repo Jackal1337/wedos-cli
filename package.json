@@ -1,6 +1,6 @@
 {
   "name": "wedos-cli",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "CLI nástroj pro správu domén a DNS přes WEDOS WAPI",
   "type": "module",
   "main": "src/index.js",
